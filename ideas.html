@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Life System</title>
+</head>
+<body style="font-family: Arial; padding: 20px; max-width: 600px; margin: auto;">
+
+  <h1>Life System</h1>
+
+  <h2>Ideas</h2>
+
+  <input id="input" placeholder="Nueva idea..." />
+  <button onclick="addIdea()">Agregar</button>
+
+  <ul id="lista"></ul>
+
+  <script>
+    let ideas = JSON.parse(localStorage.getItem("ideas")) || [];
+
+    function render() {
+      const lista = document.getElementById("lista");
+      lista.innerHTML = "";
+      ideas.forEach((idea) => {
+        const li = document.createElement("li");
+        li.textContent = idea;
+        lista.appendChild(li);
+      });
+    }
+
+    function addIdea() {
+      const input = document.getElementById("input");
+      if (!input.value) return;
+
+      ideas.push(input.value);
+      localStorage.setItem("ideas", JSON.stringify(ideas));
+      input.value = "";
+      render();
+    }
+
+    render();
+  </script>
+
+</body>
+</html>
